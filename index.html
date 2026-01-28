@@ -2,16 +2,16 @@
 <html>
 
 <head>
-    <title>Reaction Test</title>
+    <title>Тест Реакции</title>
 </head>
 
 <body
     style="background:#222;color:#fff;text-align:center;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;height:100vh;margin:0;">
-    <h1>Reaction Test</h1>
+    <h1>Тест Реакции</h1>
     <div id="box"
         style="width:100%;height:100%;display:flex;justify-content:center;align-items:center;cursor:pointer;background:#f44336;"
         onclick="clicked()">
-        <h2 id="msg">Wait for Green...</h2>
+        <h2 id="msg">Жди зеленый...</h2>
     </div>
     <script>
         const box = document.getElementById('box');
@@ -21,11 +21,11 @@
 
         function start() {
             box.style.backgroundColor = '#f44336';
-            msg.innerText = "Wait for Green...";
+            msg.innerText = "Жди зеленый...";
             waiting = true;
             timeout = setTimeout(() => {
                 box.style.backgroundColor = '#4CAF50';
-                msg.innerText = "CLICK NOW!";
+                msg.innerText = "ЖМИ СЕЙЧАС!";
                 startTime = Date.now();
                 waiting = false;
             }, 2000 + Math.random() * 3000);
@@ -35,12 +35,12 @@
             if (waiting) {
                 if (startTime) return; // already finished
                 clearTimeout(timeout);
-                msg.innerText = "Too early! Click to restart.";
+                msg.innerText = "Слишком рано! Нажми для рестарта.";
                 waiting = false;
                 startTime = null; // flag as fail
             } else if (startTime) {
                 const time = Date.now() - startTime;
-                msg.innerText = time + " ms! Click to restart.";
+                msg.innerText = time + " мс! Нажми для рестарта.";
                 startTime = null;
             } else {
                 start();
